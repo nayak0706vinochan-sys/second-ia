@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     environment {
-        DOCKERHUB_USER = 'your-dockerhub-username'
+        DOCKERHUB_USER = 'vinochans'
         IMAGE_NAME     = "${DOCKERHUB_USER}/second-ia"
         SONAR_HOST_URL = 'http://localhost:9000'
         SONAR_PROJ_KEY = 'second-ia'
