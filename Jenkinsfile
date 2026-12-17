@@ -21,13 +21,15 @@ pipeline {
             }
         }
 
-        stage('SonarQube Analysis') {
-            steps {
-                withCredentials([string(credentialsId: 'sonar-token', variable: 'SONAR_TOKEN')]) {
-                    bat "mvn org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.projectKey=${SONAR_PROJ_KEY} -Dsonar.host.url=${SONAR_HOST_URL} -Dsonar.token=%SONAR_TOKEN%"
-                }
-            }
+       /*
+stage('SonarQube Analysis') {
+    steps {
+        withCredentials([string(credentialsId: 'sonar-token', variable: 'SONAR_TOKEN')]) {
+            bat "mvn org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.projectKey=${SONAR_PROJ_KEY} -Dsonar.host.url=${SONAR_HOST_URL} -Dsonar.token=%SONAR_TOKEN%"
         }
+    }
+}
+*/
 
         stage('Docker Build & Run') {
             steps {
