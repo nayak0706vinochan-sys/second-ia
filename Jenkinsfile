@@ -21,7 +21,6 @@ pipeline {
             }
         }
 
-       /*
 stage('SonarQube Analysis') {
     steps {
         withCredentials([string(credentialsId: 'sonar-token', variable: 'SONAR_TOKEN')]) {
@@ -29,7 +28,6 @@ stage('SonarQube Analysis') {
         }
     }
 }
-*/
 
         stage('Docker Build & Run') {
             steps {
